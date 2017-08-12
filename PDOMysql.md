@@ -32,7 +32,12 @@ $db = DB::get('default');
 ```php
 $db->exec('DO 1');
 ```
+```php
+$db->query('show tables');
+```
   * [exec](http://php.net/pdo.exec) return value is **affected rows**
+  * you can use exec only for queries without a return value
+  * [query](http://php.net/pdo.query) return value is **PDOStatement** object
 
 ### bind params
 
