@@ -33,7 +33,7 @@ $db = DB::get('default');
 $db->exec('DO 1');
 ```
 ```php
-$db->query('show tables');
+$db->query('DO 1');
 ```
   * [exec](http://php.net/pdo.exec) return value is **affected rows**
   * you can use exec only for queries without a return value
