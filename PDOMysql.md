@@ -41,7 +41,7 @@ $db->query('DO 1');
 
 ### bind params
 
-```
+```php
 $q = $db->prepare("SELECT * FROM table WHERE foo=? AND bar=?");
 $q->execute(array($foo, $bar));
 $q->fetchAll(PDO::FETCH_ASSOC);
@@ -49,7 +49,7 @@ $q->fetchAll(PDO::FETCH_ASSOC);
   * [execute](http://php.net/pdostatement.execute) return value is **boolean**
 
 ### bind params - set datatype
-```
+```php
 $q = $db->prepare("SELECT * FROM table WHERE foo=? AND bar=?");
 $q->bindValue(1, $foo, PDO::PARAM_INT);
 $q->bindValue(2, $bar, PDO::PARAM_STR);
@@ -59,7 +59,7 @@ $q->fetchAll(PDO::FETCH_ASSOC);
   * see http://php.net/pdo.constants for PDO::PARAM_* constants
 
 ### bind params - named placeholders
-```
+```php
 $q = $db->prepare("SELECT * FROM table WHERE foo=:foo AND bar=:bar");
 $q->bindValue(':foo', $foo, PDO::PARAM_INT);
 $q->bindValue(':bar', $bar, PDO::PARAM_STR);
