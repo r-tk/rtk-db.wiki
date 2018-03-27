@@ -52,6 +52,7 @@ $q->fetchAll(PDO::FETCH_ASSOC);
 $q = $db->prepare("SELECT * FROM table WHERE foo=? AND bar=?");
 $q->bindValue(1, $foo, PDO::PARAM_INT);
 $q->bindValue(2, $bar, PDO::PARAM_STR);
+$q->execute();
 $q->fetchAll(PDO::FETCH_ASSOC);
 ```
   * http://php.net/pdostatement.bindparam
@@ -62,6 +63,7 @@ $q->fetchAll(PDO::FETCH_ASSOC);
 $q = $db->prepare("SELECT * FROM table WHERE foo=:foo AND bar=:bar");
 $q->bindValue(':foo', $foo, PDO::PARAM_INT);
 $q->bindValue(':bar', $bar, PDO::PARAM_STR);
+$q->execute();
 $q->fetchAll(PDO::FETCH_ASSOC);
 ```
 ```php
